@@ -829,6 +829,25 @@
         }
       }
 
+      async function optimizeCameraPhoto(file) {
+        const bitmap = await createImageBitmap(file);
+        const maxDimension = 1600;
+        const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d');
+        if (!context) {
+          bitmap.close();
+          throw new Error('Could not process this image in the browser.');
+        }
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        return canvas.toDataURL('image/jpeg', 0.8);
+      }
+
       let data = getDefaults();
       let opened = { memories: false, song: false, message: false };
       let currentScreen = 'screen-1';
@@ -882,8 +901,13 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(data),
             });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.message || 'Server sync failed.');
+            const responseText = await response.text();
+            let result = {};
+            try { result = JSON.parse(responseText); } catch (_) {}
+            if (!response.ok) {
+              if (response.status === 413) throw new Error('Upload was too large for the server. Try a smaller photo.');
+              throw new Error(result.message || `Server sync failed (HTTP ${response.status}).`);
+            }
             if (result.githubSynced) {
               status.textContent = 'Saved locally and uploaded to GitHub.';
             } else {
@@ -892,7 +916,7 @@
             waiters.forEach((resolve) => resolve(result));
           } catch (error) {
             console.warn('Failed to sync recap to server/GitHub:', error);
-            status.textContent = 'GitHub sync failed; local copy is saved.';
+            status.textContent = `GitHub sync failed; local copy is saved. ${error.message}`;
             waiters.forEach((resolve) => resolve({ githubSynced: false, error }));
           }
         }, 1200);
@@ -1195,16 +1219,17 @@
           )
           .join('');
         camWrap.querySelectorAll('[data-cam-file]').forEach((inp) => {
-          inp.addEventListener('change', (e) => {
+          inp.addEventListener('change', async (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
-            const r = new FileReader();
-            r.onload = (ev) => {
-              data.camPhotos[Number(inp.dataset.camFile)] = ev.target.result;
+            try {
+              data.camPhotos[Number(inp.dataset.camFile)] = await optimizeCameraPhoto(file);
               saveData();
               renderUI();
-            };
-            r.readAsDataURL(file);
+            } catch (error) {
+              console.error('Could not process camera photo:', error);
+              document.getElementById('save-status').textContent = error.message || 'Could not process this photo.';
+            }
           });
         });
       }
