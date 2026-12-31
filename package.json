@@ -1,0 +1,12 @@
+{
+  "name": "our-2026-recap",
+  "version": "1.0.0",
+  "description": "Our 2026 Recap — Keepsake Edition with IndexedDB & optional Express server persistence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

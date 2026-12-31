@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our 2026 Recap — Keepsake Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Caveat, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #2a040a;
+      --bg-wine: #6b0f1d;
+      --cream: #f6ecd9;
+      --cream-dim: rgba(246, 236, 217, 0.72);
+      --burgundy-pill: #7d1527;
+      --burgundy-dark: #3a0710;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 45%, #3d0811 0%, #160205 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .phone-stage {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #6b0f1d 0%, #440812 52%, #2a040a 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), inset 0 0 80px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 20px;
+      }
+      .phone-stage {
+        min-height: 780px;
+        height: 780px;
+        border-radius: 42px;
+        border: 8px solid #180306;
+        box-shadow:
+          0 0 0 1px rgba(246, 236, 217, 0.12),
+          0 35px 100px rgba(0, 0, 0, 0.85),
+          inset 0 0 60px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 48%, rgba(16, 1, 4, 0.55) 100%);
+      z-index: 5;
+    }
+
+    .filmstrip-bg {
+      position: absolute;
+      width: 110px;
+      height: 1200px;
+      top: -150px;
+      right: 10px;
+      transform: rotate(22deg);
+      opacity: 0.08;
+      pointer-events: none;
+      border-left: 3px solid var(--cream);
+      border-right: 3px solid var(--cream);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 18px,
+        rgba(246, 236, 217, 0.9) 18px,
+        rgba(246, 236, 217, 0.9) 36px,
+        transparent 36px,
+        transparent 56px
+      );
+      z-index: 1;
+    }
+    .filmstrip-bg::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(246, 236, 217, 0.18) 0px,
+        rgba(246, 236, 217, 0.18) 68px,
+        transparent 68px,
+        transparent 88px
+      );
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px 66px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 7.5s linear infinite;
+    }
+    .vinyl-spin.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow { animation: gentleFloat 4s ease-in-out infinite; }
+    .float-slow-delay-1 { animation: gentleFloat 4s ease-in-out infinite; animation-delay: 0.7s; }
+    .float-slow-delay-2 { animation: gentleFloat 4s ease-in-out infinite; animation-delay: 1.4s; }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(255, 110, 140, 0.65)); }
+      50% { transform: scale(1.09); filter: drop-shadow(0 0 28px rgba(255, 130, 160, 0.95)); }
+    }
+    .pixel-heart-pulse { animation: heartPulse 1.8s ease-in-out infinite; }
+
+    @keyframes wishPop {
+      0% { opacity: 0; transform: translateY(36px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wish-card-anim { opacity: 0; }
+    .screen.active .wish-card-anim.w1 { animation: wishPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    .screen.active .wish-card-anim.w2 { animation: wishPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards; }
+    .screen.active .wish-card-anim.w3 { animation: wishPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+    .envelope-wrapper { perspective: 900px; }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(175deg); }
+    .wax-seal { transition: opacity 0.35s ease, transform 0.45s ease; }
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+      pointer-events: none;
+    }
+    .letter-card-preview {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.5s ease 0.2s;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(246, 236, 217, 0.25); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <button id="btn-open-editor" title="Edit / Customize"
+    class="fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-[#2a040a]/90 hover:bg-[#4a0b15] text-[#f6ecd9] border border-[#f6ecd9]/25 text-xs font-medium tracking-wide flex items-center gap-2 shadow-xl backdrop-blur-md transition">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+    </svg>
+    <span>Edit / Customize</span>
+  </button>
+
+  <main class="phone-stage" id="phone-stage">
+    <div class="filmstrip-bg"></div>
+    <div class="vignette-overlay"></div>
+
+    <!-- SCREEN 1: LANDING -->
+    <section id="screen-1" class="screen active items-center justify-between text-center">
+      <div class="h-4"></div>
+      <div class="relative w-[300px] h-[340px] flex items-center justify-center my-auto">
+        <svg viewBox="0 0 320 340" class="absolute inset-0 w-full h-full pointer-events-none z-20">
+          <defs>
+            <path id="topCurve" d="M 42 155 A 120 120 0 0 1 278 155" />
+            <path id="bottomCurve" d="M 40 190 A 122 122 0 0 0 280 190" />
+          </defs>
+          <text fill="#f6ecd9" font-family="Playfair Display, serif" font-style="italic" font-size="25" letter-spacing="1.5">
+            <textPath href="#topCurve" startOffset="50%" text-anchor="middle" id="svg-top-title">
+              our 2026 recap
+            </textPath>
+          </text>
+          <text fill="#f6ecd9" font-family="Playfair Display, serif" font-style="italic" font-size="18" opacity="0.92" letter-spacing="0.6">
+            <textPath href="#bottomCurve" startOffset="50%" text-anchor="middle">
+              these memories make me smile
+            </textPath>
+          </text>
+        </svg>
+
+        <div id="landing-vinyl" class="vinyl-spin relative w-[224px] h-[224px] rounded-full shadow-2xl flex items-center justify-center z-10"
+          style="background:
+            radial-gradient(circle at center, #0e0e0e 0%, #1a1a1a 28%, #0c0c0c 30%, #181818 33%, #0e0e0e 42%, #1d1d1d 45%, #0b0b0b 55%, #171717 65%, #0c0c0c 72%, #1a1a1a 82%, #080808 100%);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,255,255,0.08);">
+          <div class="absolute inset-0 rounded-full pointer-events-none"
+            style="background: conic-gradient(from 40deg, rgba(255,255,255,0.14) 0deg, transparent 35deg, transparent 150deg, rgba(255,255,255,0.11) 190deg, transparent 230deg, transparent 360deg);"></div>
+          <div class="w-[92px] h-[92px] rounded-full bg-[#f6ecd9] border-4 border-[#9b1b30]/70 flex flex-col items-center justify-center px-2 text-center shadow-inner relative">
+            <span id="vinyl-label-names" class="font-serif-display italic font-bold text-[12px] leading-tight text-[#5a0b17] -rotate-12">
+              Dilraj<br/>&amp; Harbir
+            </span>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 80 180" class="absolute right-[-6px] top-[58px] w-[72px] h-[160px] z-30 pointer-events-none drop-shadow-xl">
+          <circle cx="58" cy="22" r="14" fill="#d6d3d1" stroke="#44403c" stroke-width="2" />
+          <circle cx="58" cy="22" r="6" fill="#78716c" />
+          <path d="M 56 32 L 42 126 L 26 144" fill="none" stroke="#f5f5f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="16" y="138" width="16" height="22" rx="3" transform="rotate(35 24 149)" fill="#e7e5e4" stroke="#57534e" stroke-width="1.5" />
+          <circle cx="19" cy="154" r="2.2" fill="#9b1b30" />
+        </svg>
+      </div>
+
+      <div class="w-full pb-2">
+        <button id="btn-start-recap"
+          class="w-full py-3.5 rounded-full bg-[#f6ecd9] hover:bg-white text-[#4a0b15] font-serif-display font-semibold text-sm tracking-wide shadow-xl transition transform active:scale-95">
+          Start our recap &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: HUB -->
+    <section id="screen-2" class="screen items-center justify-center text-center">
+      <div class="space-y-1 mb-10">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70 font-medium">Three things from our year</p>
+        <h2 class="font-serif-display text-3xl text-[#f6ecd9]">
+          Pick a <span class="italic font-normal">surprise</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 w-full mb-9">
+        <button data-goto="screen-3" class="hub-item group flex flex-col items-center gap-2 focus:outline-none">
+          <div class="w-[74px] h-[74px] flex items-center justify-center float-slow transition group-hover:scale-110">
+            <svg viewBox="0 0 80 68" class="w-full h-full drop-shadow-2xl">
+              <rect x="12" y="10" width="16" height="8" rx="3" fill="#f6ecd9" />
+              <rect x="52" y="8" width="12" height="10" rx="2" fill="#e11d48" />
+              <rect x="4" y="16" width="72" height="46" rx="12" fill="#be123c" stroke="#f6ecd9" stroke-width="2" />
+              <rect x="4" y="28" width="72" height="12" fill="#9f1239" />
+              <circle cx="40" cy="40" r="16" fill="#2a040a" stroke="#f6ecd9" stroke-width="3" />
+              <circle cx="40" cy="40" r="9" fill="#4c0519" />
+              <circle cx="36" cy="36" r="3" fill="#f6ecd9" opacity="0.7" />
+              <circle cx="64" cy="24" r="3" fill="#fde047" />
+            </svg>
+          </div>
+          <span class="font-serif-display italic text-[12px] leading-tight text-[#f6ecd9]">1 &middot; the memories</span>
+          <span id="status-memories" class="text-[10px] text-[#f6ecd9]/70 h-4"></span>
+        </button>
+
+        <button data-goto="screen-4" class="hub-item group flex flex-col items-center gap-2 focus:outline-none">
+          <div class="w-[74px] h-[74px] flex items-center justify-center float-slow-delay-1 transition group-hover:scale-110">
+            <svg viewBox="0 0 84 64" class="w-full h-full drop-shadow-2xl">
+              <rect x="4" y="8" width="76" height="48" rx="8" fill="#be123c" stroke="#f6ecd9" stroke-width="2" />
+              <rect x="12" y="15" width="60" height="28" rx="4" fill="#f6ecd9" />
+              <rect x="20" y="22" width="44" height="14" rx="7" fill="#3b0712" />
+              <circle cx="30" cy="29" r="5" fill="#f6ecd9" />
+              <circle cx="54" cy="29" r="5" fill="#f6ecd9" />
+              <polygon points="18,56 26,47 58,47 66,56" fill="#881337" />
+            </svg>
+          </div>
+          <span class="font-serif-display italic text-[12px] leading-tight text-[#f6ecd9]">2 &middot; our song</span>
+          <span id="status-song" class="text-[10px] text-[#f6ecd9]/70 h-4"></span>
+        </button>
+
+        <button data-goto="screen-5" class="hub-item group flex flex-col items-center gap-2 focus:outline-none">
+          <div class="w-[74px] h-[74px] flex items-center justify-center float-slow-delay-2 transition group-hover:scale-110">
+            <svg viewBox="0 0 84 64" class="w-full h-full drop-shadow-2xl">
+              <rect x="6" y="10" width="72" height="46" rx="8" fill="#f6ecd9" stroke="#e2d1b3" stroke-width="1.5" />
+              <path d="M 8 12 L 42 36 L 76 12" fill="none" stroke="#c9b18f" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="42" cy="34" r="9" fill="#be123c" />
+              <path d="M42 38.5 c-3.5-2.5-5-4.3-5-6.2 a2.6 2.6 0 0 1 5-1 a2.6 2.6 0 0 1 5 1 c0 1.9-1.5 3.7-5 6.2z" fill="#f6ecd9" />
+            </svg>
+          </div>
+          <span class="font-serif-display italic text-[12px] leading-tight text-[#f6ecd9]">3 &middot; a message<br/>for you</span>
+          <span id="status-message" class="text-[10px] text-[#f6ecd9]/70 h-4"></span>
+        </button>
+      </div>
+
+      <p id="hub-counter" class="text-xs font-serif-display italic text-[#f6ecd9]/75 tracking-wide">0 of 3 opened</p>
+
+      <button id="btn-see-wish" class="hidden mt-6 px-6 py-2.5 rounded-full bg-[#f6ecd9] text-[#4a0b15] font-serif-display font-semibold text-xs shadow-xl animate-pulse">
+        Open your final wish &rarr;
+      </button>
+
+      <span class="absolute top-16 left-8 text-[#f6ecd9]/35 text-xs twinkle">&#10022;</span>
+      <span class="absolute bottom-28 right-10 text-[#f6ecd9]/30 text-sm twinkle">&#10022;</span>
+    </section>
+
+    <!-- SCREEN 3: MEMORIES -->
+    <section id="screen-3" class="screen justify-between">
+      <div class="text-center space-y-1 pt-2">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">THE MEMORIES &middot; <span class="js-year">2026</span></p>
+        <h2 class="font-serif-display text-2xl text-[#f6ecd9]">
+          Our most <span class="italic">precious</span> moments
+        </h2>
+      </div>
+
+      <div class="relative flex-1 my-3 flex flex-col justify-center gap-2">
+        <button data-polaroid="0" class="polaroid-btn self-start ml-2 -rotate-3 bg-[#f6ecd9] p-2 pb-5 rounded-sm shadow-2xl w-[158px] transition hover:scale-105 hover:z-20 text-left relative">
+          <img id="pol-img-0" src="" alt="Memory 1" class="w-full h-[142px] object-cover bg-[#3a0710]" />
+          <div class="flex items-center justify-between mt-2 px-0.5">
+            <span class="font-hand text-sm text-[#4a0b15] leading-none" id="pol-cap-0">Our first photo</span>
+            <span class="text-[#be123c] text-xs">&hearts;</span>
+          </div>
+          <span class="absolute -right-24 top-8 font-hand text-xs text-[#f6ecd9]/85 w-24 pointer-events-none">01<br/>Our first photo</span>
+        </button>
+
+        <button data-polaroid="1" class="polaroid-btn self-end mr-3 rotate-3 -mt-8 bg-[#f6ecd9] p-2 pb-5 rounded-sm shadow-2xl w-[158px] transition hover:scale-105 hover:z-20 text-left relative">
+          <img id="pol-img-1" src="" alt="Memory 2" class="w-full h-[142px] object-cover bg-[#3a0710]" />
+          <div class="flex items-center justify-between mt-2 px-0.5">
+            <span class="font-hand text-sm text-[#4a0b15] leading-none" id="pol-cap-1">First Haleakala</span>
+            <span class="text-[#be123c] text-xs">&hearts;</span>
+          </div>
+          <span class="absolute -left-24 top-10 font-hand text-xs text-[#f6ecd9]/85 w-22 text-right pointer-events-none">02<br/>First Haleakala together</span>
+        </button>
+
+        <button data-polaroid="2" class="polaroid-btn self-start ml-8 -rotate-2 -mt-6 bg-[#f6ecd9] p-2 pb-5 rounded-sm shadow-2xl w-[158px] transition hover:scale-105 hover:z-20 text-left relative">
+          <img id="pol-img-2" src="" alt="Memory 3" class="w-full h-[142px] object-cover bg-[#3a0710]" />
+          <div class="flex items-center justify-between mt-2 px-0.5">
+            <span class="font-hand text-sm text-[#4a0b15] leading-none" id="pol-cap-2">Hard challenge</span>
+            <span class="text-[#be123c] text-xs">&hearts;</span>
+          </div>
+          <span class="absolute -right-28 top-10 font-hand text-xs text-[#f6ecd9]/85 w-28 pointer-events-none">03<br/>First hard challenge together</span>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-center text-[11px] text-[#f6ecd9]/75 font-serif-display italic">&#128070; Tap any photo to see it up-close</p>
+        <div class="flex items-center justify-center gap-3">
+          <button data-goto="screen-2" class="w-10 h-10 rounded-full border border-[#f6ecd9]/35 flex items-center justify-center hover:bg-[#f6ecd9]/10 transition">&larr;</button>
+          <button data-goto="screen-2" class="px-6 py-2.5 rounded-full bg-[#8c162b] hover:bg-[#a61c34] border border-[#f6ecd9]/20 text-xs font-serif-display font-semibold shadow-lg transition">
+            Back to surprises &#10003;
+          </button>
+        </div>
+      </div>
+
+      <div id="polaroid-zoom" class="fixed inset-0 z-50 hidden bg-[#160205]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 cursor-pointer">
+        <div class="bg-[#f6ecd9] p-3 pb-7 rounded-md shadow-2xl max-w-[310px] w-full rotate-1 relative">
+          <img id="zoom-img" src="" alt="" class="w-full h-[320px] object-cover" />
+          <div class="flex justify-end mt-2"><span class="text-[#be123c] text-base">&hearts;</span></div>
+        </div>
+        <div class="text-center mt-5 space-y-1">
+          <p id="zoom-num" class="text-[11px] uppercase tracking-[0.2em] text-[#f6ecd9]/70">No. 1</p>
+          <p id="zoom-cap" class="font-serif-display italic text-2xl text-[#f6ecd9]">Our first photo</p>
+          <p class="text-xs text-[#f6ecd9]/60 pt-1">tap to put it back</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: OUR SONG -->
+    <section id="screen-4" class="screen justify-between">
+      <div class="text-center space-y-1 pt-2">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">OUR SONG &middot; <span class="js-year">2026</span></p>
+        <h2 class="font-serif-display text-2xl text-[#f6ecd9]">
+          Our song of <span class="italic js-year">2026</span>
+        </h2>
+        <p class="text-xs font-serif-display italic text-[#f6ecd9]/70">The one we played the most this year</p>
+      </div>
+
+      <div class="relative flex items-center justify-center my-auto px-2">
+        <div id="song-vinyl" class="vinyl-spin paused absolute right-1 w-[170px] h-[170px] rounded-full shadow-2xl flex items-center justify-center transition-transform duration-500"
+          style="background: radial-gradient(circle at center, #111 0%, #1d1d1d 40%, #090909 55%, #191919 72%, #080808 100%);">
+          <div class="w-14 h-14 rounded-full bg-[#f6ecd9]/90 border-2 border-[#9b1b30]"></div>
+        </div>
+
+        <div class="relative z-10 w-[260px] rounded-3xl bg-[#3d0811]/85 border border-[#f6ecd9]/20 p-3 shadow-2xl backdrop-blur-md">
+          <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-[#220408]">
+            <img id="song-cover-img" src="" alt="Album Cover" class="w-full h-full object-cover" />
+            <div id="youtube-embed-wrap" class="hidden absolute inset-0 bg-black"></div>
+            <button id="btn-song-play" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#f6ecd9]/90 hover:bg-white text-[#5a0b17] flex items-center justify-center shadow-2xl transition transform active:scale-90">
+              <svg id="song-icon-play" class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="song-icon-pause" class="w-6 h-6 hidden fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-3 px-1">
+            <div class="min-w-0 pr-2">
+              <p id="song-artist" class="font-serif-display font-semibold text-sm text-[#f6ecd9] truncate">Armaan Gill and Arnaaz Gill</p>
+              <p id="song-title" class="text-[11px] uppercase tracking-widest text-[#f6ecd9]/65 truncate">QUEEN</p>
+            </div>
+            <button id="btn-song-heart" class="text-xl text-[#f6ecd9]/60 hover:text-[#fb7185] transition focus:outline-none">&hearts;</button>
+          </div>
+        </div>
+      </div>
+
+      <audio id="song-audio-el" loop></audio>
+
+      <div class="flex items-center justify-center gap-3 pb-2">
+        <button data-goto="screen-2" class="w-10 h-10 rounded-full border border-[#f6ecd9]/35 flex items-center justify-center hover:bg-[#f6ecd9]/10 transition">&larr;</button>
+        <button data-goto="screen-2" class="px-6 py-2.5 rounded-full bg-[#8c162b] hover:bg-[#a61c34] border border-[#f6ecd9]/20 text-xs font-serif-display font-semibold shadow-lg transition">
+          Back to surprises &#10003;
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: MESSAGE PART 1 -->
+    <section id="screen-5" class="screen justify-between">
+      <div class="text-center space-y-1 pt-2">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">A MESSAGE FOR YOU &middot; IN WORDS</p>
+        <h2 class="font-serif-display text-2xl text-[#f6ecd9]">
+          Words I <span class="italic">meant</span> to say
+        </h2>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center my-3 relative">
+        <div id="envelope-wrap" class="envelope-wrapper relative w-[290px] h-[360px] cursor-pointer flex items-center justify-center">
+          <div class="w-full h-[210px] bg-[#ede0c8] rounded-md shadow-2xl relative border border-[#d6c2a0] flex items-end justify-center overflow-hidden">
+            <div class="text-center pb-4 text-[#7d1527]/50 text-[10px] uppercase tracking-widest">Tap to open seal</div>
+          </div>
+
+          <div class="envelope-flap absolute top-[75px] left-0 w-0 h-0 z-20"
+            style="border-left: 145px solid transparent; border-right: 145px solid transparent; border-top: 112px solid #f6ecd9; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));">
+          </div>
+
+          <span id="env-monogram" class="font-serif-display italic font-bold text-3xl text-[#7d1527] absolute top-[102px] left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-opacity duration-300">
+            D
+          </span>
+
+          <div class="wax-seal absolute top-[182px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#be123c] shadow-lg border-2 border-[#f43f5e]/40 z-30 flex items-center justify-center">
+            <span class="text-[#f6ecd9] text-lg">&hearts;</span>
+          </div>
+
+          <div id="letter-card" class="hidden absolute inset-0 bg-[#f6ecd9] text-[#3d0811] rounded-md shadow-2xl p-5 flex flex-col z-40 overflow-y-auto border border-[#dcc6a2]">
+            <div class="flex items-baseline justify-between border-b border-[#7d1527]/20 pb-2 mb-3">
+              <div>
+                <h3 class="font-serif-display italic font-bold text-lg text-[#7d1527]">From the Heart</h3>
+                <p class="text-[9px] uppercase tracking-widest text-[#7d1527]/70">TO: <span id="letter-to">HARBIR</span></p>
+              </div>
+              <p class="text-[9px] uppercase tracking-widest text-[#7d1527]/70">FROM: <span id="letter-from">DILRAJ</span></p>
+            </div>
+            <p id="letter-typewriter" class="font-hand text-[19px] leading-[1.45] text-[#2a040a] whitespace-pre-wrap flex-1"></p>
+            <div class="flex justify-end pt-2">
+              <span class="w-6 h-6 rounded-full bg-[#be123c] text-[#f6ecd9] text-xs flex items-center justify-center">&hearts;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pb-2">
+        <button data-goto="screen-2" class="w-10 h-10 rounded-full border border-[#f6ecd9]/35 flex items-center justify-center hover:bg-[#f6ecd9]/10 transition">&larr;</button>
+        <button data-goto="screen-6" class="px-8 py-2.5 rounded-full bg-[#8c162b] hover:bg-[#a61c34] border border-[#f6ecd9]/20 text-xs font-serif-display font-semibold shadow-lg transition">
+          Next
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: MESSAGE PART 2 (CAMERA) -->
+    <section id="screen-6" class="screen justify-between">
+      <div class="text-center space-y-1 pt-2">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">A MESSAGE FOR YOU &middot; IN PHOTOS</p>
+        <h2 class="font-serif-display text-2xl text-[#f6ecd9]">
+          Moments I never want to <span class="italic">forget</span>
+        </h2>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center my-2 relative">
+        <div class="relative w-[310px] bg-gradient-to-b from-[#9e1b32] to-[#5a0b17] rounded-3xl p-4 pt-6 pb-5 shadow-2xl border-2 border-[#f6ecd9]/20">
+          <svg viewBox="0 0 40 24" class="w-9 h-6 absolute -top-3.5 left-4 drop-shadow">
+            <path d="M20 12 C12 2, 2 4, 4 12 C2 20, 12 22, 20 12 Z" fill="#f6ecd9" />
+            <path d="M20 12 C28 2, 38 4, 36 12 C38 20, 28 22, 20 12 Z" fill="#f6ecd9" />
+            <circle cx="20" cy="12" r="3.5" fill="#e2d1b3" />
+          </svg>
+          <div class="w-10 h-2.5 bg-[#f6ecd9] rounded-t-md absolute -top-2.5 right-8 shadow"></div>
+
+          <div class="flex gap-3 items-center">
+            <div class="flex-1 h-[196px] bg-[#140205] rounded-xl border-2 border-[#2a040a] overflow-hidden relative shadow-inner">
+              <img id="cam-photo-img" src="" alt="Camera Photo" class="w-full h-full object-cover transition-opacity duration-300" />
+              <div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-mono text-[#f6ecd9] flex items-center gap-1">
+                <span class="text-emerald-400">&#9654;</span>
+                <span id="cam-photo-label">IMG-0001</span>
+              </div>
+              <span class="absolute bottom-2 left-2 text-[#f6ecd9]/80 text-xs">&hearts;</span>
+            </div>
+
+            <div class="w-[70px] flex flex-col items-center gap-3">
+              <button id="btn-cam-menu" class="w-11 py-0.5 rounded-full bg-[#f6ecd9]/90 text-[#4a0b15] text-[8px] font-bold tracking-wider uppercase shadow">MENU</button>
+              <div class="w-16 h-16 rounded-full bg-[#f6ecd9]/95 shadow-inner relative flex items-center justify-center">
+                <button id="btn-cam-prev" class="absolute left-1 top-1/2 -translate-y-1/2 text-[#5a0b17] text-xs font-bold px-1">&#9664;</button>
+                <button id="btn-cam-next" class="absolute right-1 top-1/2 -translate-y-1/2 text-[#5a0b17] text-xs font-bold px-1">&#9654;</button>
+                <button id="btn-cam-ok" class="w-7 h-7 rounded-full bg-[#7d1527] text-[#f6ecd9] text-[9px] font-bold shadow">OK</button>
+              </div>
+              <p class="text-[9px] text-[#f6ecd9]/75 font-mono" id="cam-count">1 / 4</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pb-2">
+        <button data-goto="screen-5" class="w-10 h-10 rounded-full border border-[#f6ecd9]/35 flex items-center justify-center hover:bg-[#f6ecd9]/10 transition">&larr;</button>
+        <button data-goto="screen-2" class="px-6 py-2.5 rounded-full bg-[#8c162b] hover:bg-[#a61c34] border border-[#f6ecd9]/20 text-xs font-serif-display font-semibold shadow-lg transition">
+          Back to surprises &#10003;
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: WISH TRANSITION -->
+    <section id="screen-7" class="screen items-center justify-center text-center">
+      <div id="wish-phase-1" class="flex flex-col items-center space-y-6">
+        <div class="space-y-1">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">ALL THREE OPENED</p>
+          <h2 class="font-serif-display text-3xl text-[#f6ecd9]">
+            You opened<br/><span class="italic">every gift</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-4 text-[10px] text-[#f6ecd9]/75">
+          <span>&#128247; &#10003;</span>
+          <span>&#128252; &#10003;</span>
+          <span>&#128140; &#10003;</span>
+        </div>
+
+        <button id="btn-heart-phase1" class="mt-4 focus:outline-none">
+          <svg viewBox="0 0 15 13" class="w-24 h-24 pixel-heart-pulse" style="shape-rendering: crispEdges;">
+            <path d="M2 0h3v1h1v1h1v1h1V2h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1V0z" fill="#fb7185" />
+            <path d="M2 1h3v1h1v1h1v1h1V3h1V2h1V1h3v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1H8v1H7v-1H6v-1H5V9H4V8H3V7H2V6H1V2h1V1z" fill="#f43f5e" />
+            <rect x="2" y="2" width="2" height="2" fill="#ffe4e6" />
+          </svg>
+        </button>
+        <p class="text-xs font-serif-display italic text-[#f6ecd9]/70">Full of love — tap the heart</p>
+      </div>
+
+      <div id="wish-phase-2" class="hidden flex flex-col items-center space-y-6">
+        <div class="space-y-1">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#f6ecd9]/70">OUR <span class="js-year">2026</span></p>
+          <h2 class="font-serif-display text-3xl text-[#f6ecd9]">
+            I made a <span class="italic">wish</span>
+          </h2>
+          <p class="text-xs font-serif-display italic text-[#f6ecd9]/75">Three wishes for our 2027</p>
+        </div>
+
+        <button id="btn-heart-phase2" class="mt-2 focus:outline-none relative">
+          <span class="absolute -top-4 -left-4 text-[#f6ecd9] text-sm twinkle">&#10022;</span>
+          <span class="absolute -bottom-3 -right-5 text-[#fda4af] text-xs twinkle">&#10022;</span>
+          <svg viewBox="0 0 15 13" class="w-32 h-32 pixel-heart-pulse" style="shape-rendering: crispEdges;">
+            <path d="M2 0h3v1h1v1h1v1h1V2h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1V0z" fill="#f6ecd9" />
+            <path d="M2 1h3v1h1v1h1v1h1V3h1V2h1V1h3v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1H8v1H7v-1H6v-1H5V9H4V8H3V7H2V6H1V2h1V1z" fill="#fb7185" />
+            <rect x="2" y="2" width="2" height="2" fill="#fff1f2" />
+          </svg>
+        </button>
+
+        <p class="text-xs font-serif-display italic text-[#f6ecd9]/75 pt-2">Tap the heart to open them</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: FINALE -->
+    <section id="screen-8" class="screen justify-between text-center">
+      <div class="space-y-1 pt-2">
+        <h2 class="font-serif-display text-3xl text-[#f6ecd9]">
+          Here's to <span class="italic">2027</span>
+        </h2>
+        <p class="text-xs font-serif-display italic text-[#f6ecd9]/75">My wishes for us</p>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-center gap-6 my-2">
+        <div class="grid grid-cols-2 gap-4 items-end">
+          <div class="wish-card-anim w1 relative flex flex-col items-center">
+            <svg viewBox="0 0 60 44" class="w-12 h-9 -mb-2 z-10">
+              <circle cx="30" cy="24" r="18" fill="#ffe4e6" />
+              <path d="M26 7 Q30 0 34 7" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="24" cy="22" r="2.2" fill="#2a040a" />
+              <circle cx="36" cy="22" r="2.2" fill="#2a040a" />
+              <path d="M27 28 Q30 31 33 28" stroke="#be123c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="w-full bg-[#f6ecd9] text-[#4a0b15] rounded-2xl p-3 shadow-xl -rotate-2">
+              <p id="wish-text-0" class="font-hand text-[17px] leading-snug">celebrating every little thing</p>
+            </div>
+          </div>
+
+          <div class="wish-card-anim w2 relative flex flex-col items-center">
+            <svg viewBox="0 0 60 44" class="w-12 h-9 -mb-2 z-10">
+              <circle cx="30" cy="24" r="18" fill="#ffe4e6" />
+              <path d="M25 6 L30 2 L35 6" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="24" cy="22" r="2.2" fill="#2a040a" />
+              <path d="M33 22 L38 22" stroke="#2a040a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 28 Q30 32 34 28" stroke="#be123c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="w-full bg-[#f6ecd9] text-[#4a0b15] rounded-2xl p-3 shadow-xl rotate-2">
+              <p id="wish-text-1" class="font-hand text-[17px] leading-snug">more inside jokes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-card-anim w3 relative flex flex-col items-center max-w-[190px] mx-auto w-full">
+          <svg viewBox="0 0 60 44" class="w-12 h-9 -mb-2 z-10">
+            <circle cx="30" cy="24" r="18" fill="#ffe4e6" />
+            <circle cx="30" cy="6" r="4" fill="#fb7185" />
+            <circle cx="23" cy="22" r="2.2" fill="#2a040a" />
+            <circle cx="37" cy="22" r="2.2" fill="#2a040a" />
+            <path d="M27 28 Q30 31 33 28" stroke="#be123c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="w-full bg-[#f6ecd9] text-[#4a0b15] rounded-2xl p-3.5 shadow-xl -rotate-1">
+            <p id="wish-text-2" class="font-hand text-[18px] leading-snug">more spontaneous adventures</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3 pb-2">
+        <div class="flex items-center justify-center gap-4 text-sm font-serif-display italic text-[#f6ecd9]">
+          <span id="finale-name-1">Dilraj</span>
+          <svg viewBox="0 0 15 13" class="w-6 h-6 pixel-heart-pulse" style="shape-rendering: crispEdges;">
+            <path d="M2 0h3v1h1v1h1v1h1V2h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1V0z" fill="#fb7185" />
+          </svg>
+          <span id="finale-name-2">Harbir</span>
+        </div>
+        <button id="btn-replay-recap" class="text-[11px] uppercase tracking-[0.2em] text-[#f6ecd9]/60 hover:text-[#f6ecd9] underline underline-offset-4 transition">
+          Replay recap
+        </button>
+      </div>
+    </section>
+
+    <button id="btn-global-pause" title="Pause / Resume animations & audio"
+      class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-8 h-8 rounded-full bg-[#1a0206]/70 border border-[#f6ecd9]/25 text-[#f6ecd9] flex items-center justify-center backdrop-blur-sm hover:bg-[#f6ecd9]/20 transition">
+      <svg id="global-icon-pause" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <svg id="global-icon-play" class="w-3.5 h-3.5 hidden fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </main>
+
+  <!-- CUSTOMIZE / EDIT DRAWER -->
+  <aside id="editor-drawer" class="fixed top-0 right-0 h-full w-full max-w-[360px] bg-[#1e0308]/95 backdrop-blur-xl border-l border-[#f6ecd9]/20 z-[60] transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[#f6ecd9]/15">
+      <div>
+        <h3 class="font-serif-display font-semibold text-base text-[#f6ecd9]">Customize Recap</h3>
+        <p class="text-[11px] text-[#f6ecd9]/60">Auto-saves to IndexedDB (and server if enabled).</p>
+      </div>
+      <button id="btn-close-editor" class="w-8 h-8 rounded-full hover:bg-[#f6ecd9]/10 text-[#f6ecd9] text-lg">&times;</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-xs">
+      <div class="space-y-2.5">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Couple &amp; Year</p>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="ed-name1" placeholder="Name 1" class="px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+          <input id="ed-name2" placeholder="Name 2" class="px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        </div>
+        <input id="ed-year" placeholder="Year (e.g. 2026)" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Polaroid Memories (3)</p>
+        <div id="ed-polaroids" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Our Song</p>
+        <input id="ed-song-artist" placeholder="Artist" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        <input id="ed-song-title" placeholder="Song Title" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        <input id="ed-youtube" placeholder="Optional YouTube URL" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        <label class="block">
+          <span class="text-[10px] text-[#f6ecd9]/65">Upload Cover Image</span>
+          <input id="ed-song-cover-file" type="file" accept="image/*" class="mt-1 block w-full text-[11px] text-[#f6ecd9]/75" />
+        </label>
+        <label class="block">
+          <span class="text-[10px] text-[#f6ecd9]/65">Upload Audio MP3</span>
+          <input id="ed-song-audio-file" type="file" accept="audio/*" class="mt-1 block w-full text-[11px] text-[#f6ecd9]/75" />
+        </label>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Love Letter</p>
+        <textarea id="ed-letter" rows="5" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]"></textarea>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Digital Camera Roll (4)</p>
+        <div id="ed-cam-photos" class="space-y-2"></div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Three 2027 Wishes</p>
+        <input id="ed-wish-0" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        <input id="ed-wish-1" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+        <input id="ed-wish-2" class="w-full px-3 py-2 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/20 text-[#f6ecd9]" />
+      </div>
+
+      <!-- Data Package (Save/Load Folder Backup) -->
+      <div class="space-y-2 pt-2 border-t border-[#f6ecd9]/15">
+        <p class="text-[10px] uppercase tracking-widest text-[#f6ecd9]/55 font-semibold">Backup / Website Data</p>
+        <div class="flex gap-2">
+          <button id="btn-export-json" class="flex-1 py-2 rounded-xl bg-[#3d0811] hover:bg-[#5a0b17] border border-[#f6ecd9]/20 text-[#f6ecd9] text-[11px] font-medium">
+            Export data.json
+          </button>
+          <label class="flex-1 py-2 rounded-xl bg-[#3d0811] hover:bg-[#5a0b17] border border-[#f6ecd9]/20 text-[#f6ecd9] text-[11px] font-medium text-center cursor-pointer">
+            Import data.json
+            <input id="input-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-[#f6ecd9]/15 flex gap-2">
+      <button id="btn-reset-defaults" class="flex-1 py-2.5 rounded-full border border-[#f6ecd9]/30 text-[#f6ecd9] text-xs hover:bg-[#f6ecd9]/10">Reset Defaults</button>
+      <button id="btn-save-close" class="flex-1 py-2.5 rounded-full bg-[#f6ecd9] text-[#4a0b15] font-semibold text-xs">Done</button>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const DB_NAME = 'Our2026RecapDB';
+      const STORE_NAME = 'keepsake';
+      const RECORD_KEY = 'recap_data_v2';
+      const STORAGE_KEY = 'our_2026_recap_keepsake_v1';
+
+      // Set to true if running server.js locally/on a Node host
+      const USE_SERVER_API = false;
+
+      function makePlaceholder(label, bg1 = '#4a0b15', bg2 = '#9b1b30') {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+          <rect width="500" height="500" fill="url(#g)"/>
+          <circle cx="250" cy="210" r="85" fill="#f6ecd9" opacity="0.12"/>
+          <path d="M250 245 c-30-22-46-38-46-55 a22 22 0 0 1 46-12 a22 22 0 0 1 46 12 c0 17-16 33-46 55z" fill="#f6ecd9" opacity="0.75"/>
+          <text x="250" y="340" text-anchor="middle" fill="#f6ecd9" font-family="Georgia, serif" font-style="italic" font-size="26">${label}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function getDefaults() {
+        return {
+          name1: 'Dilraj',
+          name2: 'Harbir',
+          year: '2026',
+          polaroids: [
+            { caption: 'Our first photo', img: makePlaceholder('Our First Photo', '#3b0712', '#8c162b') },
+            { caption: 'First Haleakala together', img: makePlaceholder('Haleakala Sunset', '#4c1d24', '#be123c') },
+            { caption: 'First hard challenge together', img: makePlaceholder('Stronger Together', '#2a040a', '#7f1d1d') },
+          ],
+          song: {
+            artist: 'Armaan Gill and Arnaaz Gill',
+            title: 'QUEEN',
+            cover: makePlaceholder('QUEEN · Our Song', '#3a0710', '#be123c'),
+            youtubeUrl: '',
+            audioDataUrl: '',
+          },
+          letter:
+            "Thank you for the support and helping me with anything in need. You are amazing and you inspire me. You are not just my wife but my partner in crime. I love you with all my heart and then some. I'm glad to have met a beautiful and intelligent woman like you and I'm glad to call you my wife. Here's to more of us in 2027.",
+          camPhotos: [
+            makePlaceholder('IMG-0001 · Forever', '#3b0712', '#8c162b'),
+            makePlaceholder('IMG-0002 · Golden Hour', '#581c1c', '#be123c'),
+            makePlaceholder('IMG-0003 · Coffee Date', '#2a040a', '#701a28'),
+            makePlaceholder('IMG-0004 · Winter Lights', '#1e0308', '#9b1b30'),
+          ],
+          wishes: [
+            'celebrating every little thing',
+            'more inside jokes',
+            'more spontaneous adventures',
+          ],
+        };
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet() {
+        try {
+          const db = await openDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(RECORD_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function idbSet(val) {
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const req = tx.objectStore(STORE_NAME).put(val, RECORD_KEY);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          console.warn('IndexedDB save failed, falling back to localStorage:', e);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(val)); } catch (_) {}
+        }
+      }
+
+      let data = getDefaults();
+      let opened = { memories: false, song: false, message: false };
+      let currentScreen = 'screen-1';
+      let globalPaused = false;
+      let camIndex = 0;
+      let songPlaying = false;
+      let audioCtx = null;
+      let chimeInterval = null;
+      let typewriterTimer = null;
+
+      async function loadInitialData() {
+        if (USE_SERVER_API) {
+          try {
+            const res = await fetch('/api/recap');
+            if (res.ok) {
+              const serverData = await res.json();
+              data = { ...getDefaults(), ...serverData };
+              renderUI();
+              return;
+            }
+          } catch (e) {
+            console.warn('Server API unavailable, loading local data.');
+          }
+        }
+
+        const idbData = await idbGet();
+        if (idbData) {
+          data = { ...getDefaults(), ...idbData };
+        } else {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) data = { ...getDefaults(), ...JSON.parse(raw) };
+          } catch (e) {}
+        }
+        renderUI();
+      }
+
+      async function saveData() {
+        await idbSet(data);
+        if (USE_SERVER_API) {
+          try {
+            await fetch('/api/recap', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data),
+            });
+          } catch (e) {
+            console.warn('Failed to sync to server folder:', e);
+          }
+        }
+      }
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recap-data.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = async (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            data = { ...getDefaults(), ...parsed };
+            await saveData();
+            populateEditor();
+            renderUI();
+            alert('Recap data & photos imported and saved!');
+          } catch (err) {
+            alert('Invalid JSON file.');
+          }
+        };
+        r.readAsText(file);
+      });
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderUI() {
+        document.querySelectorAll('.js-year').forEach((el) => (el.textContent = data.year));
+        document.getElementById('svg-top-title').textContent = `our ${data.year} recap`;
+        document.getElementById('vinyl-label-names').innerHTML = `${escapeHtml(data.name1)}<br/>&amp; ${escapeHtml(data.name2)}`;
+        document.getElementById('env-monogram').textContent = (data.name1 || 'D').charAt(0).toUpperCase();
+        document.getElementById('letter-to').textContent = (data.name2 || 'HARBIR').toUpperCase();
+        document.getElementById('letter-from').textContent = (data.name1 || 'DILRAJ').toUpperCase();
+        document.getElementById('finale-name-1').textContent = data.name1;
+        document.getElementById('finale-name-2').textContent = data.name2;
+
+        data.polaroids.forEach((p, i) => {
+          document.getElementById(`pol-img-${i}`).src = p.img;
+          document.getElementById(`pol-cap-${i}`).textContent = p.caption;
+        });
+
+        document.getElementById('song-cover-img').src = data.song.cover;
+        document.getElementById('song-artist').textContent = data.song.artist;
+        document.getElementById('song-title').textContent = data.song.title;
+        if (data.song.audioDataUrl) {
+          document.getElementById('song-audio-el').src = data.song.audioDataUrl;
+        }
+
+        renderCameraPhoto();
+
+        data.wishes.forEach((w, i) => {
+          document.getElementById(`wish-text-${i}`).textContent = w;
+        });
+
+        const count = Object.values(opened).filter(Boolean).length;
+        document.getElementById('status-memories').textContent = opened.memories ? '✓ opened' : '';
+        document.getElementById('status-song').textContent = opened.song ? '✓ opened' : '';
+        document.getElementById('status-message').textContent = opened.message ? '✓ opened' : '';
+        document.getElementById('hub-counter').textContent = `${count} of 3 opened`;
+        document.getElementById('btn-see-wish').classList.toggle('hidden', count < 3);
+      }
+
+      function goToScreen(id) {
+        document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        currentScreen = id;
+
+        if (id === 'screen-3') opened.memories = true;
+        if (id === 'screen-4') opened.song = true;
+        if (id === 'screen-5' || id === 'screen-6') opened.message = true;
+
+        if (id === 'screen-7') {
+          document.getElementById('wish-phase-1').classList.remove('hidden');
+          document.getElementById('wish-phase-2').classList.add('hidden');
+        }
+        renderUI();
+      }
+
+      document.getElementById('btn-start-recap').addEventListener('click', () => goToScreen('screen-2'));
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => goToScreen(btn.dataset.goto));
+      });
+      document.getElementById('btn-see-wish').addEventListener('click', () => goToScreen('screen-7'));
+      document.getElementById('btn-replay-recap').addEventListener('click', () => {
+        opened = { memories: false, song: false, message: false };
+        resetEnvelope();
+        goToScreen('screen-1');
+      });
+
+      document.querySelectorAll('.polaroid-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.polaroid);
+          const p = data.polaroids[idx];
+          document.getElementById('zoom-img').src = p.img;
+          document.getElementById('zoom-num').textContent = `No. ${idx + 1}`;
+          document.getElementById('zoom-cap').textContent = p.caption;
+          document.getElementById('polaroid-zoom').classList.remove('hidden');
+        });
+      });
+      document.getElementById('polaroid-zoom').addEventListener('click', () => {
+        document.getElementById('polaroid-zoom').classList.add('hidden');
+      });
+
+      function startSoftChime() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+          let step = 0;
+          chimeInterval = setInterval(() => {
+            if (!songPlaying || globalPaused) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = notes[step % notes.length];
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.95);
+            step++;
+          }, 900);
+        } catch (e) {}
+      }
+
+      function stopSong() {
+        songPlaying = false;
+        clearInterval(chimeInterval);
+        document.getElementById('song-audio-el').pause();
+        document.getElementById('song-vinyl').classList.add('paused');
+        document.getElementById('song-icon-play').classList.remove('hidden');
+        document.getElementById('song-icon-pause').classList.add('hidden');
+        document.getElementById('youtube-embed-wrap').classList.add('hidden');
+        document.getElementById('youtube-embed-wrap').innerHTML = '';
+      }
+
+      document.getElementById('btn-song-play').addEventListener('click', () => {
+        if (songPlaying) { stopSong(); return; }
+        songPlaying = true;
+        document.getElementById('song-vinyl').classList.remove('paused');
+        document.getElementById('song-icon-play').classList.add('hidden');
+        document.getElementById('song-icon-pause').classList.remove('hidden');
+
+        if (data.song.audioDataUrl) {
+          document.getElementById('song-audio-el').play().catch(() => startSoftChime());
+        } else if (data.song.youtubeUrl) {
+          const match = data.song.youtubeUrl.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+          if (match) {
+            const wrap = document.getElementById('youtube-embed-wrap');
+            wrap.classList.remove('hidden');
+            wrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${match[1]}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          } else {
+            startSoftChime();
+          }
+        } else {
+          startSoftChime();
+        }
+      });
+
+      document.getElementById('btn-song-heart').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('text-[#fb7185]');
+        e.currentTarget.classList.toggle('scale-125');
+      });
+
+      const envWrap = document.getElementById('envelope-wrap');
+      const letterCard = document.getElementById('letter-card');
+      const envMonogram = document.getElementById('env-monogram');
+      let envelopeOpened = false;
+
+      function resetEnvelope() {
+        envelopeOpened = false;
+        envWrap.classList.remove('open');
+        letterCard.classList.add('hidden');
+        envMonogram.classList.remove('opacity-0');
+        clearInterval(typewriterTimer);
+        document.getElementById('letter-typewriter').textContent = '';
+      }
+
+      envWrap.addEventListener('click', () => {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envWrap.classList.add('open');
+        envMonogram.classList.add('opacity-0');
+
+        setTimeout(() => {
+          letterCard.classList.remove('hidden');
+          const el = document.getElementById('letter-typewriter');
+          el.textContent = '';
+          const txt = data.letter || '';
+          let i = 0;
+          typewriterTimer = setInterval(() => {
+            if (i < txt.length) {
+              el.textContent += txt.charAt(i);
+              i++;
+            } else {
+              clearInterval(typewriterTimer);
+            }
+          }, 26);
+        }, 550);
+      });
+
+      function renderCameraPhoto() {
+        const img = document.getElementById('cam-photo-img');
+        img.src = data.camPhotos[camIndex] || data.camPhotos[0];
+        document.getElementById('cam-photo-label').textContent = `IMG-000${camIndex + 1}`;
+        document.getElementById('cam-count').textContent = `${camIndex + 1} / ${data.camPhotos.length}`;
+      }
+      document.getElementById('btn-cam-next').addEventListener('click', () => { camIndex = (camIndex + 1) % data.camPhotos.length; renderCameraPhoto(); });
+      document.getElementById('btn-cam-ok').addEventListener('click', () => { camIndex = (camIndex + 1) % data.camPhotos.length; renderCameraPhoto(); });
+      document.getElementById('btn-cam-prev').addEventListener('click', () => { camIndex = (camIndex - 1 + data.camPhotos.length) % data.camPhotos.length; renderCameraPhoto(); });
+      document.getElementById('btn-cam-menu').addEventListener('click', () => { camIndex = 0; renderCameraPhoto(); });
+
+      document.getElementById('btn-heart-phase1').addEventListener('click', () => {
+        document.getElementById('wish-phase-1').classList.add('hidden');
+        document.getElementById('wish-phase-2').classList.remove('hidden');
+      });
+      document.getElementById('btn-heart-phase2').addEventListener('click', () => goToScreen('screen-8'));
+
+      document.getElementById('btn-global-pause').addEventListener('click', () => {
+        globalPaused = !globalPaused;
+        document.getElementById('landing-vinyl').classList.toggle('paused', globalPaused);
+        if (globalPaused && songPlaying) {
+          document.getElementById('song-vinyl').classList.add('paused');
+          document.getElementById('song-audio-el').pause();
+        } else if (!globalPaused && songPlaying) {
+          document.getElementById('song-vinyl').classList.remove('paused');
+          if (data.song.audioDataUrl) document.getElementById('song-audio-el').play().catch(() => {});
+        }
+        document.getElementById('global-icon-pause').classList.toggle('hidden', globalPaused);
+        document.getElementById('global-icon-play').classList.toggle('hidden', !globalPaused);
+      });
+
+      const drawer = document.getElementById('editor-drawer');
+      function populateEditor() {
+        document.getElementById('ed-name1').value = data.name1;
+        document.getElementById('ed-name2').value = data.name2;
+        document.getElementById('ed-year').value = data.year;
+        document.getElementById('ed-song-artist').value = data.song.artist;
+        document.getElementById('ed-song-title').value = data.song.title;
+        document.getElementById('ed-youtube').value = data.song.youtubeUrl || '';
+        document.getElementById('ed-letter').value = data.letter;
+        data.wishes.forEach((w, i) => (document.getElementById(`ed-wish-${i}`).value = w));
+
+        const polWrap = document.getElementById('ed-polaroids');
+        polWrap.innerHTML = data.polaroids
+          .map(
+            (p, i) => `
+          <div class="p-2.5 rounded-xl bg-[#2a040a] border border-[#f6ecd9]/15 space-y-1.5">
+            <input data-pol-cap="${i}" value="${escapeHtml(p.caption)}" class="w-full px-2 py-1 rounded bg-[#160205] text-[#f6ecd9] text-[11px]" />
+            <input data-pol-file="${i}" type="file" accept="image/*" class="block w-full text-[10px] text-[#f6ecd9]/70" />
+          </div>`
+          )
+          .join('');
+
+        polWrap.querySelectorAll('[data-pol-cap]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            data.polaroids[Number(inp.dataset.polCap)].caption = inp.value;
+            saveData();
+            renderUI();
+          });
+        });
+        polWrap.querySelectorAll('[data-pol-file]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+              data.polaroids[Number(inp.dataset.polFile)].img = ev.target.result;
+              saveData();
+              renderUI();
+            };
+            r.readAsDataURL(file);
+          });
+        });
+
+        const camWrap = document.getElementById('ed-cam-photos');
+        camWrap.innerHTML = data.camPhotos
+          .map(
+            (_, i) => `
+          <label class="flex items-center justify-between text-[10px] text-[#f6ecd9]/75">
+            <span>IMG-000${i + 1}</span>
+            <input data-cam-file="${i}" type="file" accept="image/*" class="w-[70%] text-[10px]" />
+          </label>`
+          )
+          .join('');
+        camWrap.querySelectorAll('[data-cam-file]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+              data.camPhotos[Number(inp.dataset.camFile)] = ev.target.result;
+              saveData();
+              renderUI();
+            };
+            r.readAsDataURL(file);
+          });
+        });
+      }
+
+      document.getElementById('btn-open-editor').addEventListener('click', () => {
+        populateEditor();
+        drawer.classList.remove('translate-x-full');
+      });
+      document.getElementById('btn-close-editor').addEventListener('click', () => drawer.classList.add('translate-x-full'));
+      document.getElementById('btn-save-close').addEventListener('click', () => drawer.classList.add('translate-x-full'));
+
+      ['ed-name1', 'ed-name2', 'ed-year', 'ed-song-artist', 'ed-song-title', 'ed-youtube', 'ed-letter', 'ed-wish-0', 'ed-wish-1', 'ed-wish-2'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          if (id === 'ed-name1') data.name1 = e.target.value;
+          if (id === 'ed-name2') data.name2 = e.target.value;
+          if (id === 'ed-year') data.year = e.target.value;
+          if (id === 'ed-song-artist') data.song.artist = e.target.value;
+          if (id === 'ed-song-title') data.song.title = e.target.value;
+          if (id === 'ed-youtube') data.song.youtubeUrl = e.target.value;
+          if (id === 'ed-letter') data.letter = e.target.value;
+          if (id.startsWith('ed-wish-')) data.wishes[Number(id.slice(-1))] = e.target.value;
+          saveData();
+          renderUI();
+        });
+      });
+
+      document.getElementById('ed-song-cover-file').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => { data.song.cover = ev.target.result; saveData(); renderUI(); };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('ed-song-audio-file').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => { data.song.audioDataUrl = ev.target.result; saveData(); renderUI(); };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        data = getDefaults();
+        saveData();
+        populateEditor();
+        renderUI();
+      });
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>
