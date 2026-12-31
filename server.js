@@ -27,8 +27,24 @@ function githubConfigured() {
 }
 
 function githubFileUrl(filePath) {
-  const [owner, repo] = GITHUB_REPOSITORY.split('/');
-  return `https://raw.githubusercontent.com/${owner}/${repo}/${GITHUB_BRANCH}/${filePath}`;
+  return `/api/photos/${path.posix.basename(filePath)}`;
+}
+
+function normalizeGithubPhotoUrls(recap) {
+  const normalize = (value) => {
+    if (typeof value !== 'string') return value;
+    const match = value.match(/(?:^|\/)recap-data\/photos\/([a-f0-9]{64}\.(?:png|jpe?g|gif|webp|avif))(?:\?.*)?$/i);
+    return match ? `/api/photos/${match[1]}` : value;
+  };
+
+  if (Array.isArray(recap.polaroids)) {
+    recap.polaroids.forEach((photo) => {
+      if (photo && typeof photo === 'object') photo.img = normalize(photo.img);
+    });
+  }
+  if (recap.song && typeof recap.song === 'object') recap.song.cover = normalize(recap.song.cover);
+  if (Array.isArray(recap.camPhotos)) recap.camPhotos = recap.camPhotos.map(normalize);
+  return recap;
 }
 
 async function githubRequest(method, filePath, body) {
@@ -126,16 +142,50 @@ app.get('/healthz', (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/api/photos/:filename', async (req, res) => {
+  const filename = req.params.filename;
+  const match = filename.match(/^([a-f0-9]{64})\.(png|jpe?g|gif|webp|avif)$/i);
+  if (!match) return res.status(400).json({ message: 'Invalid photo path.' });
+  if (!githubConfigured()) return res.status(503).json({ message: 'GitHub photo storage is not configured.' });
+
+  const filePath = `recap-data/photos/${filename}`;
+  const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+  try {
+    const response = await fetch(
+      `${GITHUB_API_BASE}/repos/${GITHUB_REPOSITORY}/contents/${encodedPath}?ref=${encodeURIComponent(GITHUB_BRANCH)}`,
+      {
+        headers: {
+          Accept: 'application/vnd.github.raw',
+          Authorization: `Bearer ${GITHUB_TOKEN}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      }
+    );
+    if (!response.ok) return res.status(response.status === 404 ? 404 : 502).json({ message: 'Photo could not be loaded from GitHub.' });
+
+    const contentTypes = {
+      png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif',
+    };
+    res.set('Content-Type', contentTypes[match[2].toLowerCase()]);
+      res.set('Cache-Control', 'private, max-age=31536000, immutable');
+    res.send(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    console.error('Failed to retrieve photo from GitHub:', error.message);
+    res.status(502).json({ message: 'Photo could not be loaded from GitHub.' });
+  }
+});
+
 app.get('/api/recap', async (req, res) => {
   if (fs.existsSync(DATA_FILE)) {
-    return res.json(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')));
+    const recap = normalizeGithubPhotoUrls(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')));
+    return res.json(recap);
   }
 
   if (githubConfigured()) {
     try {
       const { response, result } = await githubRequest('GET', DATA_FILE_GITHUB_PATH);
       if (response.ok && result.sha) {
-        const recap = JSON.parse(await loadGithubBlob(result.sha));
+        const recap = normalizeGithubPhotoUrls(JSON.parse(await loadGithubBlob(result.sha)));
         fs.writeFileSync(DATA_FILE, JSON.stringify(recap, null, 2));
         return res.json(recap);
       }
@@ -160,7 +210,7 @@ app.post('/api/recap', async (req, res) => {
   }
 
   try {
-    const recap = JSON.parse(JSON.stringify(req.body));
+    const recap = normalizeGithubPhotoUrls(JSON.parse(JSON.stringify(req.body)));
     const sync = githubSyncQueue.then(async () => {
       await publishRecapToGithub(recap);
       fs.writeFileSync(DATA_FILE, JSON.stringify(recap, null, 2));

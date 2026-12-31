@@ -22,9 +22,6 @@ The browser sends recap updates to the Express server. The server uploads photo 
 
 **GitHub Pages is static hosting and cannot accept repository writes by itself.** To publish uploads, run this app through the included Node server (or another trusted Node host) and configure these environment variables on that server:
 
-- `GITHUB_TOKEN`: a fine-grained GitHub token restricted to this repository with **Contents: Read and write** permission.
-- `GITHUB_REPOSITORY`: repository in `owner/repo` format.
-- `GITHUB_BRANCH`: target branch (optional; defaults to `main`).
 
 Keep the token secret: do not place it in `index.html`, commit it, or expose it to browser code. Then install dependencies and start the server:
 
@@ -33,7 +30,7 @@ npm install
 npm start
 ```
 
-Open the Node-hosted site. The Customize drawer reports whether changes were uploaded to GitHub. Photo files are committed under `recap-data/photos/`, and the committed JSON refers to those images by raw GitHub URLs.
+Open the Node-hosted site. The Customize drawer reports whether changes were uploaded to GitHub. Photo files are committed under `recap-data/photos/`, and the committed JSON refers to them through the app's `/api/photos/...` endpoint. The server fetches images from GitHub using its private token, so the browser does not need repository access and photos work when the repository is private.
 
 If the server credentials are not configured, the app continues saving in IndexedDB and on the server, but cannot publish to GitHub.
 
