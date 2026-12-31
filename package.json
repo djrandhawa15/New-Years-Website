@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Our 2026 Recap — Keepsake Edition with IndexedDB & optional Express server persistence",
   "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js"
   },

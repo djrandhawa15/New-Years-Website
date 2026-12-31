@@ -661,7 +661,8 @@
     <div class="flex items-center justify-between px-5 py-4 border-b border-[#f6ecd9]/15">
       <div>
         <h3 class="font-serif-display font-semibold text-base text-[#f6ecd9]">Customize Recap</h3>
-        <p class="text-[11px] text-[#f6ecd9]/60">Auto-saves to IndexedDB (and server if enabled).</p>
+        <p class="text-[11px] text-[#f6ecd9]/60">Auto-saves locally and syncs uploads to GitHub through the server.</p>
+        <p id="save-status" class="text-[10px] text-[#f6ecd9]/55" role="status" aria-live="polite">Ready to save.</p>
       </div>
       <button id="btn-close-editor" class="w-8 h-8 rounded-full hover:bg-[#f6ecd9]/10 text-[#f6ecd9] text-lg">&times;</button>
     </div>
@@ -741,8 +742,10 @@
       const RECORD_KEY = 'recap_data_v2';
       const STORAGE_KEY = 'our_2026_recap_keepsake_v1';
 
-      // Set to true if running server.js locally/on a Node host
-      const USE_SERVER_API = false;
+      // GitHub writes happen server-side; never put the GitHub token in this page.
+      const USE_SERVER_API = true;
+      let serverSaveTimer = null;
+      let serverSaveWaiters = [];
 
       function makePlaceholder(label, bg1 = '#4a0b15', bg2 = '#9b1b30') {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
@@ -865,17 +868,35 @@
 
       async function saveData() {
         await idbSet(data);
-        if (USE_SERVER_API) {
+        if (!USE_SERVER_API) return { githubSynced: false };
+
+        const status = document.getElementById('save-status');
+        status.textContent = 'Saving changes…';
+        clearTimeout(serverSaveTimer);
+        const pendingSave = new Promise((resolve) => serverSaveWaiters.push(resolve));
+        serverSaveTimer = setTimeout(async () => {
+          const waiters = serverSaveWaiters.splice(0);
           try {
-            await fetch('/api/recap', {
+            const response = await fetch('/api/recap', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(data),
             });
-          } catch (e) {
-            console.warn('Failed to sync to server folder:', e);
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || 'Server sync failed.');
+            if (result.githubSynced) {
+              status.textContent = 'Saved locally and uploaded to GitHub.';
+            } else {
+              status.textContent = 'Saved locally; configure GitHub server credentials to publish.';
+            }
+            waiters.forEach((resolve) => resolve(result));
+          } catch (error) {
+            console.warn('Failed to sync recap to server/GitHub:', error);
+            status.textContent = 'GitHub sync failed; local copy is saved.';
+            waiters.forEach((resolve) => resolve({ githubSynced: false, error }));
           }
-        }
+        }, 1200);
+        return pendingSave;
       }
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -896,10 +917,12 @@
           try {
             const parsed = JSON.parse(ev.target.result);
             data = { ...getDefaults(), ...parsed };
-            await saveData();
+            const saveResult = await saveData();
             populateEditor();
             renderUI();
-            alert('Recap data & photos imported and saved!');
+            alert(saveResult?.githubSynced
+              ? 'Recap data and photos were saved and uploaded to GitHub!'
+              : 'Recap data and photos were saved locally, but GitHub sync is not complete. Check the save status and server setup.');
           } catch (err) {
             alert('Invalid JSON file.');
           }
